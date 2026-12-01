@@ -111,14 +111,22 @@ const Footer: React.FC = () => {
       <div className={styles.footerBottom}>
         <div className={styles.container}>
           <div className={styles.copyright}>
-            <p>
-              <img
-                src="/assets/img/common/icp.png"
-                alt="ICP"
-                style={{ width: '20px', height: '22px', marginRight: '8px', verticalAlign: 'middle' }}
-              />
+            <p className={styles.filingLinks}>
               <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" rel="noopener noreferrer">
-                湘ICP备2021011742号
+                ICP备案/许可证号：粤ICP备2026175852号-1
+              </a>
+              <a
+                href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002019536"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="/assets/img/common/public-security-filing.jpg"
+                  alt=""
+                  width={18}
+                  height={20}
+                />
+                粤公网安备44030002019536号
               </a>
             </p>
             <p>
