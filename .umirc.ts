@@ -21,6 +21,7 @@ const topics = [
 const shareImage = '/assets/img/tech/tech-ai-lab.jpg'
 
 export default defineConfig({
+  plugins: ['./config/modern-tsconfig.ts'],
   hash: true,
   title: siteTitle,
   favicons: ['/assets/img/icon/sky-origin-logo-icon.png'],
@@ -135,7 +136,6 @@ export default defineConfig({
   routes: [...routes],
   npmClient: 'npm',
   define: {
-    'process.env.UMI_ENV': process.env.UMI_ENV,
-    'process.env.WEBSITE_API_URL': process.env.WEBSITE_API_URL || ''
+    'process.env.UMI_ENV': process.env.UMI_ENV
   }
 })

@@ -3,12 +3,13 @@
 基于 React 18 + Umi 4 的摄影师官网项目（从静态 HTML 迁移）
 
 > **重要提示**: 本项目正在从静态 HTML 迁移到 React/Umi 框架，架构设计完全参考 `lxpjWebPlatform` 模板项目。
-> 
+>
 > 详细迁移指南请查看 [MIGRATION_GUIDE.md](./MIGRATION_GUIDE.md)
 
 ## 技术栈
 
 ### 前端框架
+
 - **框架**: React 18.0.0
 - **构建工具**: @umijs/max 4.x
 - **状态管理**: Recoil
@@ -16,6 +17,7 @@
 - **Git Hooks**: Husky + lint-staged
 
 ### 原有技术（保留）
+
 - **UI 框架**: Bootstrap 4
 - **样式**: 原有 CSS 文件（保留在 `/public/assets/css/`）
 - **JavaScript 插件**: jQuery, Slick, Owl Carousel 等（保留在 `/public/assets/js/`）
@@ -124,14 +126,13 @@ officialWebsite/
 ## 页面模块
 
 - ✅ **Home** (`/`) - 首页（已完成迁移）
-  - 轮播图（3个 slides）
+  - 轮播图（3 个 slides）
   - 关于区域
-  - 作品画廊（6张图片）
-  - 服务介绍（3个服务）
+  - 作品画廊（6 张图片）
+  - 服务介绍（3 个服务）
   - 客户推荐
   - 价格方案
   - Instagram 展示
-  
 - ⏳ **About** (`/about`) - 关于页面（待迁移）
 - ⏳ **Services** (`/services`) - 服务页面（待迁移）
 - ⏳ **Portfolios** (`/portfolios`) - 作品集页面（待迁移）
@@ -173,11 +174,11 @@ chore: 构建/工具链相关
 
 - **develop**: 开发环境
 - **stage**: 测试环境
-- **uat**: UAT环境
+- **uat**: UAT 环境
 - **production**: 生产环境
 - **localDeploy**: 本地部署环境
 
-每个环境对应一个 `.umirc.{env}.ts` 配置文件，可在其中配置不同的 API 地址等。
+`src/config/env.ts` 根据 `UMI_ENV` 选择对应的 `.umirc` 环境配置，直接读取其中的 `HOST_API_URL`。develop、stage、uat 和 production 使用 `https://api.deepseaspace.com/`，`npm run start:localDeploy` 使用 `.umirc.local-deploy.ts` 中的 `http://localhost:3000/`。
 
 ## 常用命令
 
@@ -195,6 +196,7 @@ npm run setup
 ## 迁移进度
 
 ### 已完成
+
 - ✅ 项目架构搭建（完全参考 lxpjWebPlatform）
 - ✅ 配置文件复制（package.json, .umirc.ts, ESLint, Prettier 等）
 - ✅ 路由配置
@@ -203,6 +205,7 @@ npm run setup
 - ✅ jQuery 插件集成
 
 ### 待完成
+
 - ⏳ About 页面组件
 - ⏳ Services 页面组件
 - ⏳ Portfolios 页面组件

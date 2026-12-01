@@ -7,7 +7,7 @@
   "scripts": {
     "build": "max build",
     "build:develop": "cross-env UMI_ENV=develop max build",
-    "build:localDeploy": "cross-env UMI_ENV=localDeploy max build",
+    "build:localDeploy": "cross-env UMI_ENV=local-deploy max build",
     "build:production": "cross-env UMI_ENV=production max build",
     "build:stage": "cross-env UMI_ENV=stage max build",
     "build:uat": "cross-env UMI_ENV=uat max build",
@@ -17,7 +17,7 @@
     "prepare": "husky install",
     "setup": "max setup",
     "start:develop": "cross-env UMI_ENV=develop max dev",
-    "start:localDeploy": "cross-env UMI_ENV=localDeploy max dev",
+    "start:localDeploy": "cross-env UMI_ENV=local-deploy max dev",
     "start:production": "cross-env UMI_ENV=production max dev",
     "start:stage": "cross-env UMI_ENV=stage max dev",
     "start:uat": "cross-env UMI_ENV=uat max dev"
@@ -80,6 +80,6 @@
     "prettier": "^2.7.1",
     "prettier-plugin-organize-imports": "^2",
     "prettier-plugin-packagejson": "^2",
-    "typescript": "^4.1.2"
+    "typescript": "5.9.3"
   }
 }
