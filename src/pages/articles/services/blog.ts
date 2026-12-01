@@ -1,6 +1,11 @@
 import { http } from '@/utils'
 import { env } from '@/config/env'
 import {
+  websiteApi,
+  type WebsiteContent,
+  type WebsitePage
+} from '@/utils/websiteApi'
+import {
   IBlogListParams,
   IBlogDetailParams,
   IAddCommentParams
@@ -10,6 +15,31 @@ import {
  * Blog 服务接口
  */
 export default {
+  getPublished(params: {
+    page: number
+    pageSize: number
+    keyword: string
+    category: string
+    lang: string
+  }) {
+    return websiteApi<WebsitePage<WebsiteContent>>('content', {
+      params: { ...params, type: 'article' }
+    })
+  },
+
+  getPublishedOverview(lang: string) {
+    return websiteApi<{
+      categories: Array<{ name: string; count: number }>
+      recent: WebsiteContent[]
+    }>('articles/overview', { params: { lang } })
+  },
+
+  getPublishedArticle(id: string, lang: string) {
+    return websiteApi<WebsiteContent>('articles/' + encodeURIComponent(id), {
+      params: { lang }
+    })
+  },
+
   /**
    * 获取博客列表
    */

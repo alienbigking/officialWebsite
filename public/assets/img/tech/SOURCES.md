@@ -20,3 +20,23 @@ These images were downloaded from Unsplash image CDN for use as website visual a
 - `tech-engineering.jpg` — Engineering / technology workspace visual — https://images.unsplash.com/photo-1581091226825-a6a2a5aee158
 - `tech-laptop-code.jpg` — Laptop programming / code visual — https://images.unsplash.com/photo-1461749280684-dccba630e2f6
 - `tech-motherboard.jpg` — Circuit board / embedded hardware visual — https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea
+
+## Pexels showcase reference photos
+
+License: https://www.pexels.com/license/
+
+- `demo-interactive-robot.jpg` — Interactive robot — https://www.pexels.com/photo/8566472/
+- `demo-software-workbench.jpg` — Software development workbench — https://www.pexels.com/photo/1181675/
+- `hardware-embedded-board.jpg` — Embedded development board — https://www.pexels.com/photo/1472443/
+- `hardware-robot-wheel.jpg` — Robot wheel assembly — https://www.pexels.com/photo/9242925/
+- `control-teach-pendant.jpg` — Robot arm with handheld controller — https://www.pexels.com/photo/8439064/
+- `control-robot-motion.jpg` — Robot arms performing a task — https://www.pexels.com/photo/8438923/
+- `demo-mobile-interface.jpg` — Mobile interface demonstration — https://www.pexels.com/photo/5082579/
+- `demo-service-robot.jpg` — Service robot demonstration — https://www.pexels.com/photo/2599244/
+- `hardware-electronics-bench.jpg` — Electronics assembly workbench — https://www.pexels.com/photo/3912981/
+- `hardware-prototype-parts.jpg` — Prototype parts — https://www.pexels.com/photo/3861437/
+- `control-robot-tooling.jpg` — Robot arm tooling operation — https://www.pexels.com/photo/8439093/
+- `control-joint-motion.jpg` — Articulated robot arm — https://www.pexels.com/photo/8438926/
+- `perception-robot-vision.jpg` — Robot head and vision module — https://www.pexels.com/photo/8294606/
+- `perception-data-overlay.jpg` — Data overlay concept — https://www.pexels.com/photo/3861969/
+- `perception-network-visualization.jpg` — Network visualization concept — https://www.pexels.com/photo/373543/

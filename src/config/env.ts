@@ -4,14 +4,15 @@ interface IEnv {
 }
 
 const buildEnv = (): IEnv => {
-  // 开发环境使用配置的 API 地址
-  const apiUrl = process.env.NODE_ENV === 'production'
-    ? 'https://webapi.aizerospace.com/'
-    : 'https://webapi.aizerospace.com/'
+  const umiEnv = process.env.UMI_ENV || 'production'
+  const local = umiEnv === 'develop' || umiEnv === 'localDeploy'
+  const apiUrl =
+    process.env.WEBSITE_API_URL ||
+    (local ? 'http://localhost:3000/' : 'https://api.deepseaspace.com/')
 
   return {
-    UMI_ENV: process.env.UMI_ENV || 'development',
-    HOST_API_URL: apiUrl
+    UMI_ENV: umiEnv,
+    HOST_API_URL: apiUrl.replace(/\/?$/, '/')
   }
 }
 

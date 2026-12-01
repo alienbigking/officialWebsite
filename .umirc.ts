@@ -1,21 +1,72 @@
 import { defineConfig } from '@umijs/max'
+import type WebpackChain from '@umijs/bundler-webpack/compiled/webpack-5-chain'
 import { routes } from './src/routes'
 
 const compressionPlugin = require('compression-webpack-plugin')
 const productionGzipExtensions =
   /\.(ts|tsx|less|js|css|json|txt|html|ico|svg|wav)(\?.*)?$/i
 
+const companyName = '深圳市深空起源科技有限公司'
+const siteTitle = `${companyName}｜定制软件开发与具身智能`
+const siteDescription = `${companyName}提供定制软件、网站、App 和小程序开发，并聚焦具身智能、人形机器人与智能装备研发。`
+const topics = [
+  '定制软件开发',
+  '网站开发',
+  'App 开发',
+  '小程序开发',
+  '具身智能',
+  '人形机器人',
+  '智能装备'
+]
+const shareImage = '/assets/img/tech/tech-ai-lab.jpg'
+
 export default defineConfig({
   hash: true,
-  publicPath: process.env.NODE_ENV === 'production' ? './' : '/',
+  title: siteTitle,
+  favicons: ['/assets/img/icon/sky-origin-logo-icon.png'],
+
+  metas: [
+    { name: 'description', content: siteDescription },
+    { name: 'keywords', content: topics.join(', ') },
+    { name: 'author', content: companyName },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: '深空起源' },
+    { property: 'og:title', content: siteTitle },
+    { property: 'og:description', content: siteDescription },
+    { property: 'og:image', content: shareImage },
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: siteTitle },
+    { name: 'twitter:description', content: siteDescription },
+    { name: 'twitter:image', content: shareImage }
+  ],
+
+  headScripts: [
+    {
+      type: 'application/ld+json',
+      content: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: companyName,
+        alternateName: '深空起源',
+        description: siteDescription,
+        email: '1260213657@qq.com',
+        telephone: '13066969681',
+        areaServed: 'CN',
+        knowsAbout: topics
+      })
+    }
+  ],
+
+  publicPath: '/',
   history: { type: 'browser' },
   locale: {
     default: 'en-US',
     antd: true,
     baseNavigator: true,
-    baseSeparator: '-' 
+    baseSeparator: '-'
   },
-  chainWebpack: (config, args) => {
+
+  chainWebpack: (config: WebpackChain) => {
     config.merge({
       optimization: {
         splitChunks: {
@@ -84,6 +135,7 @@ export default defineConfig({
   routes: [...routes],
   npmClient: 'npm',
   define: {
-    'process.env.UMI_ENV': process.env.UMI_ENV
+    'process.env.UMI_ENV': process.env.UMI_ENV,
+    'process.env.WEBSITE_API_URL': process.env.WEBSITE_API_URL || ''
   }
 })

@@ -416,8 +416,8 @@
     margin-bottom: 15px;
   }
 
-  h4 {
-    font-size: 48px;
+  h3 {
+    font-size: clamp(24px, 4vw, 36px);
     font-weight: 700;
     margin: 0;
     color: #fff;
@@ -452,6 +452,7 @@
 }
 
 .btnOutline {
+  display: inline-block;
   padding: 12px 35px;
   background: transparent;
   border: 2px solid #2c2c2c;
@@ -564,9 +565,17 @@
   isolation: isolate;
 
   &::before {
-    background:
-      linear-gradient(90deg, rgba(5, 10, 24, 0.92) 0%, rgba(5, 10, 24, 0.68) 46%, rgba(5, 10, 24, 0.32) 100%),
-      radial-gradient(circle at 24% 46%, rgba(59, 130, 246, 0.36), transparent 34%),
+    background: linear-gradient(
+        90deg,
+        rgba(5, 10, 24, 0.92) 0%,
+        rgba(5, 10, 24, 0.68) 46%,
+        rgba(5, 10, 24, 0.32) 100%
+      ),
+      radial-gradient(
+        circle at 24% 46%,
+        rgba(59, 130, 246, 0.36),
+        transparent 34%
+      ),
       rgba(0, 0, 0, 0.2);
   }
 
@@ -574,8 +583,10 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(110, 231, 255, 0.08) 1px, transparent 1px),
+    background-image: linear-gradient(
+        rgba(110, 231, 255, 0.08) 1px,
+        transparent 1px
+      ),
       linear-gradient(90deg, rgba(110, 231, 255, 0.08) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: linear-gradient(90deg, #000, transparent 78%);
@@ -698,21 +709,24 @@
 .servicesSection,
 .pricingSection {
   position: relative;
-  background:
-    radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.16), transparent 30%),
+  background: radial-gradient(
+      circle at 15% 0%,
+      rgba(37, 99, 235, 0.16),
+      transparent 30%
+    ),
     #071022;
   color: #dce8ff;
 }
 
 .aboutSection,
 .pricingSection {
-  background:
-    linear-gradient(180deg, #060b18 0%, #081328 100%);
+  background: linear-gradient(180deg, #060b18 0%, #081328 100%);
 }
 
 .sectionTitle,
 .sectionTitleCenter,
 .testimonialItem h2,
+.testimonialItem h3,
 .serviceContent h5 {
   color: #f8fbff;
 }
@@ -760,7 +774,11 @@
 }
 
 .pricingHeader {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(124, 58, 237, 0.92));
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.95),
+    rgba(124, 58, 237, 0.92)
+  );
 }
 
 .btnOutline {
@@ -774,8 +792,11 @@
 }
 
 .galleryOverlay {
-  background:
-    linear-gradient(135deg, rgba(5, 10, 24, 0.84), rgba(37, 99, 235, 0.34)),
+  background: linear-gradient(
+      135deg,
+      rgba(5, 10, 24, 0.84),
+      rgba(37, 99, 235, 0.34)
+    ),
     rgba(0, 0, 0, 0.5);
 }
 
@@ -786,8 +807,11 @@
 .credibilitySection {
   position: relative;
   padding: 100px 0;
-  background:
-    radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.16), transparent 32%),
+  background: radial-gradient(
+      circle at 80% 20%,
+      rgba(124, 58, 237, 0.16),
+      transparent 32%
+    ),
     #081328;
 
   @media (max-width: 768px) {
@@ -825,7 +849,8 @@
   background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(14px);
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
 
   strong {
     display: block;

@@ -23,7 +23,10 @@ const Header: React.FC = () => {
 
   const navItems = [
     { path: '/home', label: intl.formatMessage({ id: 'common.home' }) },
-    { path: '/showcase', label: intl.formatMessage({ id: 'common.portfolios' }) },
+    {
+      path: '/showcase',
+      label: intl.formatMessage({ id: 'common.portfolios' })
+    },
     { path: '/learn', label: intl.formatMessage({ id: 'common.services' }) },
     { path: '/about', label: intl.formatMessage({ id: 'common.about' }) },
     { path: '/articles', label: intl.formatMessage({ id: 'common.blog' }) },
@@ -40,11 +43,21 @@ const Header: React.FC = () => {
   }
 
   return (
-    <header className={`${styles.header} ${scrolled || !isHomePage ? styles.headerScrolled : ''}`}>
+    <header
+      className={`${styles.header} ${
+        scrolled || !isHomePage ? styles.headerScrolled : ''
+      }`}
+    >
       <div className={styles.container}>
         <div className={styles.logo}>
           <Link to="/home" className={styles.logoMark}>
-            <span className={styles.logoOrb} />
+            <img
+              className={styles.brandIcon}
+              src="/assets/img/icon/sky-origin-logo-icon.png"
+              alt=""
+              width={34}
+              height={34}
+            />
             <span className={styles.logoText}>深空起源</span>
           </Link>
         </div>
@@ -54,7 +67,9 @@ const Header: React.FC = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`${styles.navLink} ${location.pathname === item.path ? styles.navLinkActive : ''}`}
+              className={`${styles.navLink} ${
+                location.pathname === item.path ? styles.navLinkActive : ''
+              }`}
             >
               {item.label}
             </Link>
@@ -100,7 +115,11 @@ const Header: React.FC = () => {
             <Link
               key={item.path}
               to={item.path}
-              className={`${styles.mobileNavLink} ${location.pathname === item.path ? styles.mobileNavLinkActive : ''}`}
+              className={`${styles.mobileNavLink} ${
+                location.pathname === item.path
+                  ? styles.mobileNavLinkActive
+                  : ''
+              }`}
               onClick={() => setMobileMenuOpen(false)}
             >
               {item.label}
@@ -108,8 +127,15 @@ const Header: React.FC = () => {
           ))}
         </div>
         <div className={styles.mobileSocial}>
-          <a href="tel:13066969681" className={styles.mobileSocialLink}>13066969681</a>
-          <a href="mailto:1260213657@qq.com" className={styles.mobileSocialLink}>1260213657@qq.com</a>
+          <a href="tel:13066969681" className={styles.mobileSocialLink}>
+            13066969681
+          </a>
+          <a
+            href="mailto:1260213657@qq.com"
+            className={styles.mobileSocialLink}
+          >
+            1260213657@qq.com
+          </a>
         </div>
       </Drawer>
     </header>

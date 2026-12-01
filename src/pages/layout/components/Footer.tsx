@@ -1,7 +1,13 @@
 import React from 'react'
 import { Link, useIntl } from '@umijs/max'
-import { Row, Col, Input, Button } from 'antd'
-import { MailOutlined, PhoneOutlined, EnvironmentOutlined, RocketOutlined } from '@ant-design/icons'
+import { Row, Col } from 'antd'
+import {
+  MailOutlined,
+  PhoneOutlined,
+  EnvironmentOutlined
+} from '@ant-design/icons'
+import CopyContact from '@/components/CopyContact/CopyContact'
+import NewsletterForm from '@/components/NewsletterForm/NewsletterForm'
 import styles from './Footer.less'
 
 const Footer: React.FC = () => {
@@ -12,7 +18,10 @@ const Footer: React.FC = () => {
     navigation: [
       { label: intl.formatMessage({ id: 'common.home' }), path: '/' },
       { label: intl.formatMessage({ id: 'common.about' }), path: '/about' },
-      { label: intl.formatMessage({ id: 'common.portfolios' }), path: '/showcase' },
+      {
+        label: intl.formatMessage({ id: 'common.portfolios' }),
+        path: '/showcase'
+      },
       { label: intl.formatMessage({ id: 'common.services' }), path: '/learn' },
       { label: intl.formatMessage({ id: 'common.blog' }), path: '/articles' },
       { label: intl.formatMessage({ id: 'common.contact' }), path: '/contact' }
@@ -24,11 +33,6 @@ const Footer: React.FC = () => {
     ]
   }
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault()
-    // 处理订阅逻辑
-  }
-
   return (
     <footer className={styles.footer}>
       <div className={styles.footerMain}>
@@ -38,15 +42,27 @@ const Footer: React.FC = () => {
             <Col xs={24} sm={12} lg={6}>
               <div className={styles.footerWidget}>
                 <div className={styles.footerLogo}>
-                  <RocketOutlined />
+                  <img
+                    src="/assets/img/icon/sky-origin-logo-icon.png"
+                    alt=""
+                    width={34}
+                    height={34}
+                  />
                   <span>深空起源</span>
                 </div>
                 <p className={styles.footerDesc}>
                   {intl.formatMessage({ id: 'footer.description' })}
                 </p>
                 <div className={styles.footerSocial}>
-                  <a href="mailto:1260213657@qq.com" className={styles.socialLink}><MailOutlined /></a>
-                  <a href="tel:13066969681" className={styles.socialLink}><PhoneOutlined /></a>
+                  <a
+                    href="mailto:1260213657@qq.com"
+                    className={styles.socialLink}
+                  >
+                    <MailOutlined />
+                  </a>
+                  <a href="tel:13066969681" className={styles.socialLink}>
+                    <PhoneOutlined />
+                  </a>
                 </div>
               </div>
             </Col>
@@ -54,7 +70,9 @@ const Footer: React.FC = () => {
             {/* Navigation Column */}
             <Col xs={24} sm={12} lg={6}>
               <div className={styles.footerWidget}>
-                <h4 className={styles.footerTitle}>{intl.formatMessage({ id: 'footer.navigation' })}</h4>
+                <h4 className={styles.footerTitle}>
+                  {intl.formatMessage({ id: 'footer.navigation' })}
+                </h4>
                 <ul className={styles.footerLinks}>
                   {footerLinks.navigation.map((link, index) => (
                     <li key={index}>
@@ -68,14 +86,20 @@ const Footer: React.FC = () => {
             {/* Contact Column */}
             <Col xs={24} sm={12} lg={6}>
               <div className={styles.footerWidget}>
-                <h4 className={styles.footerTitle}>{intl.formatMessage({ id: 'footer.contact' })}</h4>
+                <h4 className={styles.footerTitle}>
+                  {intl.formatMessage({ id: 'footer.contact' })}
+                </h4>
                 <ul className={styles.footerContact}>
                   {footerLinks.contact.map((item, index) => (
                     <li key={index} className={styles[item.type]}>
                       {item.type === 'address' && <EnvironmentOutlined />}
                       {item.type === 'email' && <MailOutlined />}
                       {item.type === 'phone' && <PhoneOutlined />}
-                      {item.label}
+                      {item.type === 'address' ? (
+                        item.label
+                      ) : (
+                        <CopyContact value={item.label} />
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -85,22 +109,14 @@ const Footer: React.FC = () => {
             {/* Newsletter Column */}
             <Col xs={24} sm={12} lg={6}>
               <div className={styles.footerWidget}>
-                <h4 className={styles.footerTitle}>{intl.formatMessage({ id: 'footer.subscribeNewsletter' })}</h4>
-                <form onSubmit={handleSubscribe} className={styles.newsletterForm}>
-                  <Input
-                    type="email"
-                    placeholder={intl.formatMessage({ id: 'footer.enterEmail' })}
-                    className={styles.newsletterInput}
-                    required
-                  />
-                  <Button
-                    type="primary"
-                    htmlType="submit"
-                    className={styles.newsletterBtn}
-                  >
-                    {intl.formatMessage({ id: 'common.subscribe' })}
-                  </Button>
-                </form>
+                <h4 className={styles.footerTitle}>
+                  {intl.formatMessage({ id: 'footer.subscribeNewsletter' })}
+                </h4>
+                <NewsletterForm
+                  formClassName={styles.newsletterForm}
+                  inputClassName={styles.newsletterInput}
+                  buttonClassName={styles.newsletterBtn}
+                />
               </div>
             </Col>
           </Row>
@@ -112,7 +128,11 @@ const Footer: React.FC = () => {
         <div className={styles.container}>
           <div className={styles.copyright}>
             <p className={styles.filingLinks}>
-              <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://beian.miit.gov.cn/#/Integrated/index"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 ICP备案/许可证号：粤ICP备2026175852号-1
               </a>
               <a
@@ -121,7 +141,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
               >
                 <img
-                  src="/assets/img/common/public-security-filing.jpg"
+                  src="/assets/img/common/public-security-filing.png"
                   alt=""
                   width={18}
                   height={20}
@@ -130,7 +150,8 @@ const Footer: React.FC = () => {
               </a>
             </p>
             <p>
-              {intl.formatMessage({ id: 'footer.copyright' })} &copy; {currentYear}
+              {intl.formatMessage({ id: 'footer.copyright' })} &copy;{' '}
+              {currentYear}
               {/* <a href="https://colorlib.com" target="_blank" rel="noopener noreferrer">
                 Colorlib
               </a> */}

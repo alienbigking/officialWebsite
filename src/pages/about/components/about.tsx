@@ -13,16 +13,15 @@ const About: React.FC = () => {
     gallery1: '/assets/img/tech/tech-ai-lab.jpg',
     gallery2: '/assets/img/tech/tech-laptop-code.jpg',
     gallery3: '/assets/img/tech/tech-cloud-infra.jpg',
-    service1: '/assets/img/tech/tech-motherboard.jpg',
-    service2: '/assets/img/tech/tech-data-dashboard.jpg',
+    service1: '/assets/img/tech/tech-code.jpg',
+    service2: '/assets/img/tech/demo-mobile-interface.jpg',
     service3: '/assets/img/tech/tech-automation.jpg',
     instagram1: '/assets/img/tech/tech-robot-hand.jpg',
     instagram2: '/assets/img/tech/tech-dev-desk.jpg',
     instagram3: '/assets/img/tech/tech-cyber-ai.jpg',
     instagram4: '/assets/img/tech/tech-laptop-code.jpg',
     instagram5: '/assets/img/tech/tech-cloud-infra.jpg',
-    instagram6: '/assets/img/tech/tech-automation.jpg',
-    authorAvatar: '/assets/img/tech/tech-robot-hand.jpg'
+    instagram6: '/assets/img/tech/tech-automation.jpg'
   }
 
   // 服务数据
@@ -51,14 +50,12 @@ const About: React.FC = () => {
     {
       id: 1,
       title: intl.formatMessage({ id: 'about.testimonial.item1.title' }),
-      text: intl.formatMessage({ id: 'about.testimonial.item1.text' }),
-      author: intl.formatMessage({ id: 'about.testimonial.item1.author' })
+      text: intl.formatMessage({ id: 'about.testimonial.item1.text' })
     },
     {
       id: 2,
       title: intl.formatMessage({ id: 'about.testimonial.item2.title' }),
-      text: intl.formatMessage({ id: 'about.testimonial.item2.text' }),
-      author: intl.formatMessage({ id: 'about.testimonial.item2.author' })
+      text: intl.formatMessage({ id: 'about.testimonial.item2.text' })
     }
   ]
 
@@ -77,8 +74,12 @@ const About: React.FC = () => {
       {/* Hero Section */}
       <div className={styles.heroSection}>
         <div className={styles.heroContent}>
-          <p className={styles.heroSubtitle}>{intl.formatMessage({ id: 'about.explore' })}</p>
-          <h1 className={styles.heroTitle}>{intl.formatMessage({ id: 'about.title' })}</h1>
+          <p className={styles.heroSubtitle}>
+            {intl.formatMessage({ id: 'about.explore' })}
+          </p>
+          <h1 className={styles.heroTitle}>
+            {intl.formatMessage({ id: 'about.title' })}
+          </h1>
         </div>
       </div>
 
@@ -88,7 +89,9 @@ const About: React.FC = () => {
           <Row gutter={[32, 32]} align="middle">
             <Col xs={24} md={10}>
               <div className={styles.aboutText}>
-                <h2 className={styles.sectionTitle}>{intl.formatMessage({ id: 'about.section.title' })}</h2>
+                <h2 className={styles.sectionTitle}>
+                  {intl.formatMessage({ id: 'about.section.title' })}
+                </h2>
                 <p className={styles.aboutDescription}>
                   {intl.formatMessage({ id: 'about.section.desc' })}
                 </p>
@@ -110,7 +113,9 @@ const About: React.FC = () => {
               <p className={styles.quote}>
                 {intl.formatMessage({ id: 'about.section.quote' })}
               </p>
-              <Link to="/showcase" className={styles.btnPrimary}>{intl.formatMessage({ id: 'about.myWork' })}</Link>
+              <Link to="/showcase" className={styles.btnPrimary}>
+                {intl.formatMessage({ id: 'about.myWork' })}
+              </Link>
             </Col>
           </Row>
         </div>
@@ -123,12 +128,11 @@ const About: React.FC = () => {
             {testimonials.map((item) => (
               <div key={item.id}>
                 <div className={styles.testimonialItem}>
-                  <h2>{item.title}</h2>
+                  <h2>
+                    {intl.formatMessage({ id: 'common.customerQuestions' })}
+                  </h2>
+                  <h3>{item.title}</h3>
                   <p className={styles.testimonialText}>{item.text}</p>
-                  <div className={styles.testimonialAuthor}>
-                    <img src={roboticsImages.authorAvatar} alt="Author" />
-                    <p>{item.author}</p>
-                  </div>
                 </div>
               </div>
             ))}
@@ -139,7 +143,9 @@ const About: React.FC = () => {
       {/* Services Section */}
       <section className={styles.servicesSection}>
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>{intl.formatMessage({ id: 'about.services.title' })}</h2>
+          <h2 className={styles.sectionTitle}>
+            {intl.formatMessage({ id: 'about.services.title' })}
+          </h2>
           <Row gutter={[24, 24]}>
             {services.map((service) => (
               <Col key={service.id} xs={24} md={8}>
@@ -159,7 +165,10 @@ const About: React.FC = () => {
       </section>
 
       {/* Instagram Section */}
-      <ShowcaseImageCarousel images={instagramImages} className={styles.instagramSection} />
+      <ShowcaseImageCarousel
+        images={instagramImages}
+        className={styles.instagramSection}
+      />
     </main>
   )
 }

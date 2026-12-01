@@ -1,23 +1,29 @@
-import React, { useState } from 'react'
-import { Row, Col, Input, Button } from 'antd'
+import React, { useRef, useState } from 'react'
+import { Row, Col, Input } from 'antd'
 import { Link, useIntl } from '@umijs/max'
-import { UserOutlined, MessageOutlined } from '@ant-design/icons'
+import { UserOutlined } from '@ant-design/icons'
+import NewsletterForm from '@/components/NewsletterForm/NewsletterForm'
+import { websiteImageUrl, websiteLanguage } from '@/utils/websiteApi'
+import { useWebsiteArticles } from '../stores/use-website-articles'
 import styles from './blog.less'
+
+const POSTS_PER_PAGE = 3
 
 const Blog: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1)
+  const articleListRef = useRef<HTMLDivElement>(null)
   const intl = useIntl()
+  const [keyword, setKeyword] = useState('')
+  const [category, setCategory] = useState('')
+  const result = useWebsiteArticles(
+    currentPage,
+    POSTS_PER_PAGE,
+    keyword,
+    category,
+    websiteLanguage(intl.locale)
+  )
 
   const roboticsImages = {
-    post1: '/assets/img/tech/tech-ai-lab.jpg',
-    post2: '/assets/img/tech/tech-robotics.jpg',
-    post3: '/assets/img/tech/tech-engineering.jpg',
-    post4: '/assets/img/tech/tech-motherboard.jpg',
-    post5: '/assets/img/tech/tech-cloud-infra.jpg',
-    recent1: '/assets/img/tech/tech-laptop-code.jpg',
-    recent2: '/assets/img/tech/tech-data-dashboard.jpg',
-    recent3: '/assets/img/tech/tech-dev-desk.jpg',
-    recent4: '/assets/img/tech/tech-robot-hand.jpg',
     instagram1: '/assets/img/tech/tech-ai-lab.jpg',
     instagram2: '/assets/img/tech/tech-engineering.jpg',
     instagram3: '/assets/img/tech/tech-motherboard.jpg',
@@ -26,101 +32,35 @@ const Blog: React.FC = () => {
     instagram6: '/assets/img/tech/tech-automation.jpg'
   }
 
-  const blogPosts = [
-    {
-      id: 1,
-      title: intl.formatMessage({ id: 'blog.posts.post1.title' }),
-      excerpt: intl.formatMessage({ id: 'blog.posts.post1.excerpt' }),
-      image: roboticsImages.post1,
-      day: '15',
-      month: 'Jan',
-      categories: intl.formatMessage({ id: 'blog.posts.post1.categories' }),
-      comments: intl.formatMessage({ id: 'blog.posts.post1.comments' })
-    },
-    {
-      id: 2,
-      title: intl.formatMessage({ id: 'blog.posts.post2.title' }),
-      excerpt: intl.formatMessage({ id: 'blog.posts.post2.excerpt' }),
-      image: roboticsImages.post2,
-      day: '16',
-      month: 'Jan',
-      categories: intl.formatMessage({ id: 'blog.posts.post2.categories' }),
-      comments: intl.formatMessage({ id: 'blog.posts.post2.comments' })
-    },
-    {
-      id: 3,
-      title: intl.formatMessage({ id: 'blog.posts.post3.title' }),
-      excerpt: intl.formatMessage({ id: 'blog.posts.post3.excerpt' }),
-      image: roboticsImages.post3,
-      day: '18',
-      month: 'Jan',
-      categories: intl.formatMessage({ id: 'blog.posts.post3.categories' }),
-      comments: intl.formatMessage({ id: 'blog.posts.post3.comments' })
-    },
-    {
-      id: 4,
-      title: intl.formatMessage({ id: 'blog.posts.post4.title' }),
-      excerpt: intl.formatMessage({ id: 'blog.posts.post4.excerpt' }),
-      image: roboticsImages.post4,
-      day: '20',
-      month: 'Jan',
-      categories: intl.formatMessage({ id: 'blog.posts.post4.categories' }),
-      comments: intl.formatMessage({ id: 'blog.posts.post4.comments' })
-    },
-    {
-      id: 5,
-      title: intl.formatMessage({ id: 'blog.posts.post5.title' }),
-      excerpt: intl.formatMessage({ id: 'blog.posts.post5.excerpt' }),
-      image: roboticsImages.post5,
-      day: '22',
-      month: 'Jan',
-      categories: intl.formatMessage({ id: 'blog.posts.post5.categories' }),
-      comments: intl.formatMessage({ id: 'blog.posts.post5.comments' })
-    }
-  ]
+  const pageCount = Math.ceil((result.data?.total ?? 0) / POSTS_PER_PAGE)
 
-  const categories = [
-    { name: intl.formatMessage({ id: 'blog.sidebar.categories.cat1' }), count: 12 },
-    { name: intl.formatMessage({ id: 'blog.sidebar.categories.cat2' }), count: 8 },
-    { name: intl.formatMessage({ id: 'blog.sidebar.categories.cat3' }), count: 6 },
-    { name: intl.formatMessage({ id: 'blog.sidebar.categories.cat4' }), count: 10 },
-    { name: intl.formatMessage({ id: 'blog.sidebar.categories.cat5' }), count: 5 },
-    { name: intl.formatMessage({ id: 'blog.sidebar.categories.cat6' }), count: 4 }
-  ]
+  const visiblePosts =
+    result.data?.list.map((post) => {
+      const date = new Date(post.createDate)
+      return {
+        id: post.id,
+        title: post.title,
+        excerpt: post.summary,
+        image: post.image,
+        day: new Intl.DateTimeFormat(intl.locale, { day: 'numeric' }).format(
+          date
+        ),
+        month: new Intl.DateTimeFormat(intl.locale, { month: 'short' }).format(
+          date
+        ),
+        categories: post.category
+      }
+    }) ?? []
 
-  const recentPosts = [
-    {
-      title: intl.formatMessage({ id: 'blog.sidebar.recent.post1.title' }),
-      date: intl.formatMessage({ id: 'blog.sidebar.recent.post1.date' }),
-      image: roboticsImages.recent1
-    },
-    {
-      title: intl.formatMessage({ id: 'blog.sidebar.recent.post2.title' }),
-      date: intl.formatMessage({ id: 'blog.sidebar.recent.post2.date' }),
-      image: roboticsImages.recent2
-    },
-    {
-      title: intl.formatMessage({ id: 'blog.sidebar.recent.post3.title' }),
-      date: intl.formatMessage({ id: 'blog.sidebar.recent.post3.date' }),
-      image: roboticsImages.recent3
-    },
-    {
-      title: intl.formatMessage({ id: 'blog.sidebar.recent.post4.title' }),
-      date: intl.formatMessage({ id: 'blog.sidebar.recent.post4.date' }),
-      image: roboticsImages.recent4
-    }
-  ]
+  // 切换文章页码后，把阅读位置和键盘焦点移回列表开头。
+  const changePage = (page: number) => {
+    if (page === currentPage || page < 1 || page > pageCount) return
 
-  const tags = [
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag1' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag2' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag3' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag4' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag5' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag6' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag7' }),
-    intl.formatMessage({ id: 'blog.sidebar.tags.tag8' })
-  ]
+    setCurrentPage(page)
+    articleListRef.current?.focus({ preventScroll: true })
+    articleListRef.current?.scrollIntoView({ block: 'start' })
+  }
+
   const instagramFeeds = [
     roboticsImages.instagram1,
     roboticsImages.instagram2,
@@ -134,8 +74,12 @@ const Blog: React.FC = () => {
     <main className={styles.blog}>
       <div className={styles.heroSection}>
         <div className={styles.heroContent}>
-          <p className={styles.heroSubtitle}>{intl.formatMessage({ id: 'blog.explore' })}</p>
-          <h1 className={styles.heroTitle}>{intl.formatMessage({ id: 'blog.title' })}</h1>
+          <p className={styles.heroSubtitle}>
+            {intl.formatMessage({ id: 'blog.explore' })}
+          </p>
+          <h1 className={styles.heroTitle}>
+            {intl.formatMessage({ id: 'blog.title' })}
+          </h1>
         </div>
       </div>
 
@@ -143,18 +87,41 @@ const Blog: React.FC = () => {
         <div className={styles.container}>
           <Row gutter={[32, 32]}>
             <Col xs={24} lg={16}>
-              <div className={styles.blogLeft}>
-                {blogPosts.map((post) => (
+              <div
+                className={styles.blogLeft}
+                ref={articleListRef}
+                tabIndex={-1}
+              >
+                {!visiblePosts.length && (
+                  <p role="status">
+                    {intl.formatMessage({
+                      id: result.loading
+                        ? 'common.contentLoading'
+                        : result.failed
+                        ? 'common.contentFailed'
+                        : 'common.contentEmpty'
+                    })}
+                  </p>
+                )}
+                {visiblePosts.map((post) => (
                   <article key={post.id} className={styles.blogItem}>
-                    <div className={styles.blogItemImg}>
-                      <img src={post.image} alt={post.title} />
-                      <div className={styles.blogItemDate}>
-                        <h3>{post.day}</h3>
-                        <p>{post.month}</p>
+                    {post.image && (
+                      <div className={styles.blogItemImg}>
+                        <img
+                          src={websiteImageUrl(post.image)}
+                          alt={post.title}
+                        />
+                        <div className={styles.blogItemDate}>
+                          <h3>{post.day}</h3>
+                          <p>{post.month}</p>
+                        </div>
                       </div>
-                    </div>
+                    )}
                     <div className={styles.blogDetails}>
-                      <Link to={`/articles/${post.id}`} className={styles.blogTitleLink}>
+                      <Link
+                        to={`/articles/${post.id}`}
+                        className={styles.blogTitleLink}
+                      >
                         <h2>{post.title}</h2>
                       </Link>
                       <p>{post.excerpt}</p>
@@ -162,28 +129,52 @@ const Blog: React.FC = () => {
                         <li>
                           <UserOutlined /> {post.categories}
                         </li>
-                        <li>
-                          <MessageOutlined /> {post.comments}
-                        </li>
                       </ul>
                     </div>
                   </article>
                 ))}
 
-                <div className={styles.paginationWrapper}>
-                  <button type="button" className={styles.pageButton} aria-label="Previous">
-                    <span>&lsaquo;</span>
-                  </button>
-                  <button type="button" className={`${styles.pageButton} ${styles.pageActive}`}>
-                    1
-                  </button>
-                  <button type="button" className={styles.pageButton}>
-                    2
-                  </button>
-                  <button type="button" className={styles.pageButton} aria-label="Next">
-                    <span>&rsaquo;</span>
-                  </button>
-                </div>
+                {pageCount > 1 && (
+                  <nav
+                    className={styles.paginationWrapper}
+                    aria-label={intl.formatMessage({ id: 'blog.pagination' })}
+                  >
+                    <button
+                      type="button"
+                      className={styles.pageButton}
+                      aria-label={intl.formatMessage({
+                        id: 'blog.previousPage'
+                      })}
+                      disabled={currentPage === 1}
+                      onClick={() => changePage(currentPage - 1)}
+                    >
+                      <span>&lsaquo;</span>
+                    </button>
+                    {Array.from(
+                      { length: pageCount },
+                      (_, index) => index + 1
+                    ).map((page) => (
+                      <button
+                        key={page}
+                        type="button"
+                        className={styles.pageButton}
+                        aria-current={currentPage === page ? 'page' : undefined}
+                        onClick={() => changePage(page)}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className={styles.pageButton}
+                      aria-label={intl.formatMessage({ id: 'blog.nextPage' })}
+                      disabled={currentPage === pageCount}
+                      onClick={() => changePage(currentPage + 1)}
+                    >
+                      <span>&rsaquo;</span>
+                    </button>
+                  </nav>
+                )}
               </div>
             </Col>
 
@@ -191,9 +182,15 @@ const Blog: React.FC = () => {
               <div className={styles.sidebar}>
                 <aside className={styles.sidebarWidget}>
                   <Input.Search
-                    placeholder={intl.formatMessage({ id: 'blog.searchKeyword' })}
+                    placeholder={intl.formatMessage({
+                      id: 'blog.searchKeyword'
+                    })}
                     className={styles.searchInput}
-                    onSearch={(value) => console.log(value)}
+                    onSearch={(value) => {
+                      setKeyword(value.trim())
+                      setCurrentPage(1)
+                      articleListRef.current?.scrollIntoView({ block: 'start' })
+                    }}
                     enterButton={intl.formatMessage({ id: 'blog.search' })}
                     size="large"
                     allowClear
@@ -201,64 +198,78 @@ const Blog: React.FC = () => {
                 </aside>
 
                 <aside className={styles.sidebarWidget}>
-                  <h3 className={styles.widgetTitle}>{intl.formatMessage({ id: 'blog.category' })}</h3>
+                  <h3 className={styles.widgetTitle}>
+                    {intl.formatMessage({ id: 'blog.category' })}
+                  </h3>
                   <ul className={styles.categoryList}>
-                    {categories.map((cat) => (
-                      <li key={cat.name}>
-                        <a>
-                          <span>{cat.name}</span>
-                          <span>({cat.count})</span>
-                        </a>
+                    {result.overview?.categories.map((item) => (
+                      <li key={item.name}>
+                        <button
+                          type="button"
+                          aria-pressed={category === item.name}
+                          onClick={() => {
+                            setCategory((current) =>
+                              current === item.name ? '' : item.name
+                            )
+                            setCurrentPage(1)
+                            articleListRef.current?.scrollIntoView({
+                              block: 'start'
+                            })
+                          }}
+                        >
+                          <span>{item.name}</span>
+                          <span>({item.count})</span>
+                        </button>
                       </li>
                     ))}
                   </ul>
+                  {!result.overview?.categories.length && (
+                    <p>{intl.formatMessage({ id: 'common.contentEmpty' })}</p>
+                  )}
                 </aside>
 
-                <aside className={styles.sidebarWidget}>
-                  <h3 className={styles.widgetTitle}>{intl.formatMessage({ id: 'blog.recentPost' })}</h3>
-                  <div className={styles.recentPosts}>
-                    {recentPosts.map((post) => (
-                      <div key={post.title} className={styles.recentPostItem}>
-                        <img src={post.image} alt={post.title} />
-                        <div>
-                          <Link to="/articles/1">{post.title}</Link>
-                          <p>{post.date}</p>
+                {Boolean(result.overview?.recent.length) && (
+                  <aside className={styles.sidebarWidget}>
+                    <h3 className={styles.widgetTitle}>
+                      {intl.formatMessage({ id: 'blog.recentPost' })}
+                    </h3>
+                    <div className={styles.recentPosts}>
+                      {result.overview?.recent.map((post) => (
+                        <div className={styles.recentPostItem} key={post.id}>
+                          {post.image && (
+                            <img src={websiteImageUrl(post.image)} alt="" />
+                          )}
+                          <Link to={`/articles/${post.id}`}>{post.title}</Link>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </aside>
+                      ))}
+                    </div>
+                  </aside>
+                )}
 
                 <aside className={styles.sidebarWidget}>
-                  <h3 className={styles.widgetTitle}>{intl.formatMessage({ id: 'blog.tagClouds' })}</h3>
-                  <div className={styles.tagList}>
-                    {tags.map((tag) => (
-                      <button key={tag} type="button">
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </aside>
-
-                <aside className={styles.sidebarWidget}>
-                  <h3 className={styles.widgetTitle}>{intl.formatMessage({ id: 'blog.instagramFeeds' })}</h3>
+                  <h3 className={styles.widgetTitle}>
+                    {intl.formatMessage({ id: 'blog.instagramFeeds' })}
+                  </h3>
                   <div className={styles.instagramGrid}>
                     {instagramFeeds.map((img, index) => (
-                      <img key={img + index.toString()} src={img} alt="Instagram" />
+                      <img
+                        key={img + index.toString()}
+                        src={img}
+                        alt="Instagram"
+                      />
                     ))}
                   </div>
                 </aside>
 
                 <aside className={styles.sidebarWidget}>
-                  <h3 className={styles.widgetTitle}>{intl.formatMessage({ id: 'blog.newsletter' })}</h3>
-                  <Input
-                    type="email"
-                    placeholder={intl.formatMessage({ id: 'blog.enterEmail' })}
-                    className={styles.newsletterInput}
+                  <h3 className={styles.widgetTitle}>
+                    {intl.formatMessage({ id: 'blog.newsletter' })}
+                  </h3>
+                  <NewsletterForm
+                    inputClassName={styles.newsletterInput}
+                    buttonClassName={styles.newsletterButton}
+                    block
                   />
-                  <Button type="primary" block className={styles.newsletterButton}>
-                    {intl.formatMessage({ id: 'blog.subscribe' })}
-                  </Button>
                 </aside>
               </div>
             </Col>

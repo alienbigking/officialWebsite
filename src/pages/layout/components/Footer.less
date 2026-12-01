@@ -1,8 +1,15 @@
 .footer {
   position: relative;
-  background:
-    radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.24), transparent 28%),
-    radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.22), transparent 30%),
+  background: radial-gradient(
+      circle at 15% 0%,
+      rgba(37, 99, 235, 0.24),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(124, 58, 237, 0.22),
+      transparent 30%
+    ),
     #050a18;
   color: #fff;
   overflow: hidden;
@@ -11,11 +18,19 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(110, 231, 255, 0.06) 1px, transparent 1px),
+    background-image: linear-gradient(
+        rgba(110, 231, 255, 0.06) 1px,
+        transparent 1px
+      ),
       linear-gradient(90deg, rgba(110, 231, 255, 0.06) 1px, transparent 1px);
     background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 78%, transparent);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 20%,
+      #000 78%,
+      transparent
+    );
     pointer-events: none;
   }
 }
@@ -45,10 +60,10 @@
   gap: 12px;
   margin-bottom: 25px;
 
-  :global(.anticon) {
-    color: #6ee7ff;
-    font-size: 28px;
-    filter: drop-shadow(0 0 14px rgba(110, 231, 255, 0.55));
+  img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
   }
 
   span {
@@ -140,7 +155,7 @@
       color: rgba(220, 232, 255, 0.95);
     }
 
-    :global(.anticon) {
+    > :global(.anticon) {
       color: #6ee7ff;
       margin-top: 4px;
     }
@@ -153,7 +168,7 @@
   gap: 12px;
 }
 
-.newsletterInput {
+.newsletterForm .newsletterInput {
   height: 48px;
   border-radius: 999px;
   border: 1px solid rgba(110, 231, 255, 0.24);
@@ -165,6 +180,7 @@
     color: rgba(255, 255, 255, 0.5);
   }
 
+  &:hover,
   &:focus {
     border-color: rgba(110, 231, 255, 0.62);
     background: rgba(255, 255, 255, 0.08);
@@ -229,6 +245,12 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: #60a5fa;
+    }
   }
 
   img {

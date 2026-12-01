@@ -142,7 +142,6 @@
   }
 }
 
-
 .testimonialItem {
   text-align: center;
   max-width: 800px;
@@ -221,7 +220,6 @@
   }
 }
 
-
 .pricingHeader {
   padding: 40px 30px;
   background: #2c2c2c;
@@ -235,8 +233,8 @@
     margin-bottom: 15px;
   }
 
-  h4 {
-    font-size: 48px;
+  h3 {
+    font-size: clamp(24px, 4vw, 36px);
     font-weight: 700;
     margin: 0;
     color: #fff;
@@ -271,6 +269,7 @@
 }
 
 .btnOutline {
+  display: inline-block;
   padding: 12px 35px;
   background: transparent;
   border: 2px solid #2c2c2c;
@@ -348,13 +347,19 @@
 
 .heroSection {
   height: 460px;
-  background-image:
-    linear-gradient(120deg, rgba(5, 10, 24, 0.94), rgba(5, 10, 24, 0.42)),
+  background-image: linear-gradient(
+      120deg,
+      rgba(5, 10, 24, 0.94),
+      rgba(5, 10, 24, 0.42)
+    ),
     url('/assets/img/tech/tech-motherboard.jpg');
 
   &::before {
-    background:
-      radial-gradient(circle at 50% 70%, rgba(110, 231, 255, 0.2), transparent 34%),
+    background: radial-gradient(
+        circle at 50% 70%,
+        rgba(110, 231, 255, 0.2),
+        transparent 34%
+      ),
       linear-gradient(rgba(110, 231, 255, 0.07) 1px, transparent 1px),
       linear-gradient(90deg, rgba(110, 231, 255, 0.07) 1px, transparent 1px);
     background-size: auto, 52px 52px, 52px 52px;
@@ -369,21 +374,32 @@
 .sectionTitle,
 .sectionTitleCenter,
 .testimonialItem h2,
+.testimonialItem h3,
 .serviceContent h5 {
   color: #f8fbff;
 }
 
 .servicesSection,
 .pricingSection {
-  background:
-    radial-gradient(circle at 12% 6%, rgba(37, 99, 235, 0.16), transparent 32%),
+  background: radial-gradient(
+      circle at 12% 6%,
+      rgba(37, 99, 235, 0.16),
+      transparent 32%
+    ),
     #071022;
 }
 
 .testimonialSection {
-  background:
-    linear-gradient(135deg, rgba(8, 16, 34, 0.98), rgba(17, 24, 54, 0.98)),
-    radial-gradient(circle at 72% 20%, rgba(124, 58, 237, 0.28), transparent 32%);
+  background: linear-gradient(
+      135deg,
+      rgba(8, 16, 34, 0.98),
+      rgba(17, 24, 54, 0.98)
+    ),
+    radial-gradient(
+      circle at 72% 20%,
+      rgba(124, 58, 237, 0.28),
+      transparent 32%
+    );
 }
 
 .testimonialText,
@@ -412,7 +428,11 @@
 }
 
 .pricingHeader {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(124, 58, 237, 0.92));
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.95),
+    rgba(124, 58, 237, 0.92)
+  );
 }
 
 .btnOutline {

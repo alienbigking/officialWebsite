@@ -72,6 +72,7 @@
   display: flex;
   flex-direction: column;
   gap: 40px;
+  scroll-margin-top: 96px;
 }
 
 .blogItem {
@@ -191,12 +192,6 @@
   }
 }
 
-.pageActive {
-  background: #ff5f13;
-  border-color: #ff5f13;
-  color: #fff;
-}
-
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -226,7 +221,10 @@
   flex-direction: column;
   gap: 15px;
 
-  li a {
+  li button {
+    width: 100%;
+    padding: 0;
+    background: transparent;
     display: flex;
     justify-content: space-between;
     font-size: 15px;
@@ -359,13 +357,19 @@
 
 .heroSection {
   height: 460px;
-  background-image:
-    linear-gradient(120deg, rgba(5, 10, 24, 0.94), rgba(5, 10, 24, 0.42)),
+  background-image: linear-gradient(
+      120deg,
+      rgba(5, 10, 24, 0.94),
+      rgba(5, 10, 24, 0.42)
+    ),
     url('/assets/img/tech/tech-laptop-code.jpg');
 
   &::before {
-    background:
-      radial-gradient(circle at 50% 70%, rgba(110, 231, 255, 0.2), transparent 34%),
+    background: radial-gradient(
+        circle at 50% 70%,
+        rgba(110, 231, 255, 0.2),
+        transparent 34%
+      ),
       linear-gradient(rgba(110, 231, 255, 0.07) 1px, transparent 1px),
       linear-gradient(90deg, rgba(110, 231, 255, 0.07) 1px, transparent 1px);
     background-size: auto, 52px 52px, 52px 52px;
@@ -384,8 +388,11 @@
 }
 
 .blogSection {
-  background:
-    radial-gradient(circle at 12% 6%, rgba(37, 99, 235, 0.16), transparent 32%),
+  background: radial-gradient(
+      circle at 12% 6%,
+      rgba(37, 99, 235, 0.16),
+      transparent 32%
+    ),
     #071022;
 }
 
@@ -405,13 +412,18 @@
 
 .blogDetails p,
 .blogInfoLink,
-.categoryList li a,
+.categoryList li button,
 .recentPostItem p {
   color: rgba(220, 232, 255, 0.7);
 }
 
+.categoryList li button[aria-pressed='true'],
+.categoryList li button:hover,
+.categoryList li button:focus-visible {
+  color: #6ee7ff;
+}
+
 .blogItemDate,
-.pageActive,
 .newsletterButton {
   background: linear-gradient(135deg, #3b82f6, #7c3aed);
   border-color: transparent;
@@ -426,6 +438,24 @@
   &:hover {
     border-color: rgba(110, 231, 255, 0.72);
     color: #fff;
+  }
+}
+
+.pageButton {
+  &[aria-current='page'] {
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
   }
 }
 

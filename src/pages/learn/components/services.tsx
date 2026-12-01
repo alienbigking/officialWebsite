@@ -1,6 +1,7 @@
 import React from 'react'
 import { Row, Col, Carousel } from 'antd'
 import { useIntl } from '@umijs/max'
+import ProjectQuotes from '@/components/ProjectQuotes/ProjectQuotes'
 import ShowcaseImageCarousel from '@/components/ShowcaseImageCarousel'
 import styles from './services.less'
 
@@ -13,17 +14,37 @@ const Services: React.FC = () => {
     card4: '/assets/img/tech/tech-motherboard.jpg',
     card5: '/assets/img/tech/tech-cloud-infra.jpg',
     card6: '/assets/img/tech/tech-automation.jpg',
+    card7: '/assets/img/tech/tech-software.jpg',
+    card8: '/assets/img/tech/demo-mobile-interface.jpg',
+    card9: '/assets/img/tech/hardware-embedded-board.jpg',
     instagram1: '/assets/img/tech/tech-ai-lab.jpg',
     instagram2: '/assets/img/tech/tech-dev-desk.jpg',
     instagram3: '/assets/img/tech/tech-motherboard.jpg',
     instagram4: '/assets/img/tech/tech-laptop-code.jpg',
     instagram5: '/assets/img/tech/tech-cyber-ai.jpg',
-    instagram6: '/assets/img/tech/tech-automation.jpg',
-    authorAvatar: '/assets/img/tech/tech-robot-hand.jpg'
+    instagram6: '/assets/img/tech/tech-automation.jpg'
   }
 
   // 服务数据
   const services = [
+    {
+      id: 7,
+      title: intl.formatMessage({ id: 'services.cards.item7.title' }),
+      description: intl.formatMessage({ id: 'services.cards.item7.desc' }),
+      image: roboticsImages.card7
+    },
+    {
+      id: 8,
+      title: intl.formatMessage({ id: 'services.cards.item8.title' }),
+      description: intl.formatMessage({ id: 'services.cards.item8.desc' }),
+      image: roboticsImages.card8
+    },
+    {
+      id: 9,
+      title: intl.formatMessage({ id: 'services.cards.item9.title' }),
+      description: intl.formatMessage({ id: 'services.cards.item9.desc' }),
+      image: roboticsImages.card9
+    },
     {
       id: 1,
       title: intl.formatMessage({ id: 'services.cards.item1.title' }),
@@ -62,58 +83,16 @@ const Services: React.FC = () => {
     }
   ]
 
-  // 价格方案数据
-  const pricingPlans = [
-    {
-      id: 1,
-      name: intl.formatMessage({ id: 'services.pricing.plan1.name' }),
-      price: 0,
-      features: [
-        intl.formatMessage({ id: 'services.pricing.plan1.feature1' }),
-        intl.formatMessage({ id: 'services.pricing.plan1.feature2' }),
-        intl.formatMessage({ id: 'services.pricing.plan1.feature3' }),
-        intl.formatMessage({ id: 'services.pricing.plan1.feature4' }),
-        intl.formatMessage({ id: 'services.pricing.plan1.feature5' })
-      ]
-    },
-    {
-      id: 2,
-      name: intl.formatMessage({ id: 'services.pricing.plan2.name' }),
-      price: 99,
-      features: [
-        intl.formatMessage({ id: 'services.pricing.plan2.feature1' }),
-        intl.formatMessage({ id: 'services.pricing.plan2.feature2' }),
-        intl.formatMessage({ id: 'services.pricing.plan2.feature3' }),
-        intl.formatMessage({ id: 'services.pricing.plan2.feature4' }),
-        intl.formatMessage({ id: 'services.pricing.plan2.feature5' })
-      ]
-    },
-    {
-      id: 3,
-      name: intl.formatMessage({ id: 'services.pricing.plan3.name' }),
-      price: 299,
-      features: [
-        intl.formatMessage({ id: 'services.pricing.plan3.feature1' }),
-        intl.formatMessage({ id: 'services.pricing.plan3.feature2' }),
-        intl.formatMessage({ id: 'services.pricing.plan3.feature3' }),
-        intl.formatMessage({ id: 'services.pricing.plan3.feature4' }),
-        intl.formatMessage({ id: 'services.pricing.plan3.feature5' })
-      ]
-    }
-  ]
-
   const testimonials = [
     {
       id: 1,
       title: intl.formatMessage({ id: 'services.testimonial.item1.title' }),
-      text: intl.formatMessage({ id: 'services.testimonial.item1.text' }),
-      author: intl.formatMessage({ id: 'services.testimonial.item1.author' })
+      text: intl.formatMessage({ id: 'services.testimonial.item1.text' })
     },
     {
       id: 2,
       title: intl.formatMessage({ id: 'services.testimonial.item2.title' }),
-      text: intl.formatMessage({ id: 'services.testimonial.item2.text' }),
-      author: intl.formatMessage({ id: 'services.testimonial.item2.author' })
+      text: intl.formatMessage({ id: 'services.testimonial.item2.text' })
     }
   ]
 
@@ -132,15 +111,21 @@ const Services: React.FC = () => {
       {/* Hero Section */}
       <div className={styles.heroSection}>
         <div className={styles.heroContent}>
-          <p className={styles.heroSubtitle}>{intl.formatMessage({ id: 'services.explore' })}</p>
-          <h1 className={styles.heroTitle}>{intl.formatMessage({ id: 'services.title' })}</h1>
+          <p className={styles.heroSubtitle}>
+            {intl.formatMessage({ id: 'services.explore' })}
+          </p>
+          <h1 className={styles.heroTitle}>
+            {intl.formatMessage({ id: 'services.title' })}
+          </h1>
         </div>
       </div>
 
       {/* Services Section */}
       <section className={styles.servicesSection}>
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>{intl.formatMessage({ id: 'services.sectionTitle' })}</h2>
+          <h2 className={styles.sectionTitle}>
+            {intl.formatMessage({ id: 'services.sectionTitle' })}
+          </h2>
           <Row gutter={[24, 24]}>
             {services.map((service) => (
               <Col key={service.id} xs={24} md={8}>
@@ -166,12 +151,11 @@ const Services: React.FC = () => {
             {testimonials.map((item) => (
               <div key={item.id}>
                 <div className={styles.testimonialItem}>
-                  <h2>{item.title}</h2>
+                  <h2>
+                    {intl.formatMessage({ id: 'common.customerQuestions' })}
+                  </h2>
+                  <h3>{item.title}</h3>
                   <p className={styles.testimonialText}>{item.text}</p>
-                  <div className={styles.testimonialAuthor}>
-                    <img src={roboticsImages.authorAvatar} alt="Author" />
-                    <p>{item.author}</p>
-                  </div>
                 </div>
               </div>
             ))}
@@ -179,39 +163,13 @@ const Services: React.FC = () => {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section className={styles.pricingSection}>
-        <div className={styles.container}>
-          <h2 className={styles.sectionTitleCenter}>{intl.formatMessage({ id: 'services.pricing.title' })}</h2>
-          <Row gutter={[24, 24]} justify="center">
-            {pricingPlans.map((plan) => (
-              <Col key={plan.id} xs={24} sm={16} md={8}>
-                <div className={styles.pricingCard}>
-                  <div className={styles.pricingHeader}>
-                    <span>{plan.name}</span>
-                    <h4>
-                      $ {plan.price} <span>USD</span>
-                    </h4>
-                  </div>
-                  <div className={styles.pricingBody}>
-                    <ul>
-                      {plan.features.map((feature, index) => (
-                        <li key={index}>{feature}</li>
-                      ))}
-                    </ul>
-                    <button type="button" className={styles.btnOutline}>
-                      {intl.formatMessage({ id: 'services.pricing.cta' })}
-                    </button>
-                  </div>
-                </div>
-              </Col>
-            ))}
-          </Row>
-        </div>
-      </section>
+      <ProjectQuotes styles={styles} />
 
       {/* Instagram Section */}
-      <ShowcaseImageCarousel images={instagramImages} className={styles.instagramSection} />
+      <ShowcaseImageCarousel
+        images={instagramImages}
+        className={styles.instagramSection}
+      />
     </main>
   )
 }
